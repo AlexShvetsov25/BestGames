@@ -1,0 +1,107 @@
+/* css/theme.css */
+:root {
+  /* Эти стили будут использоваться по умолчанию */
+  --color-bg: #171a21;
+  --color-surface: #1d2a3a;
+  --color-text: #ffffff;
+  --color-text-secondary: #cccccc;
+  --color-accent: #007bff;
+  --color-border: #2a3d5a;
+  --color-rating: #ffc107;
+}
+
+.dark-theme {
+  --color-bg: #171a21;
+  --color-surface: #1d2a3a;
+  --color-text: #ffffff;
+  --color-text-secondary: #cccccc;
+  --color-accent: #007bff;
+  --color-border: #2a3d5a;
+  --color-rating: #ffc107;
+}
+
+.light-theme {
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f7;
+  --color-text: #000000;
+  --color-text-secondary: #666666;
+  --color-accent: #0056b3;
+  --color-border: #dddddd;
+  --color-rating: #ffc107;
+}
+
+/* Кнопка переключения темы - ОБЫЧНАЯ КНОПКА */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.theme-toggle:active {
+  transform: translateY(0);
+}
+
+/* Иконки внутри кнопки */
+.theme-toggle__icon {
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: opacity 0.3s ease;
+}
+
+/* В темной теме показываем только луну */
+.dark-theme .theme-toggle__icon--moon {
+  opacity: 1;
+}
+
+.dark-theme .theme-toggle__icon--sun {
+  opacity: 0;
+  display: none;
+}
+
+/* В светлой теме показываем только солнце */
+.light-theme .theme-toggle__icon--sun {
+  opacity: 1;
+}
+
+.light-theme .theme-toggle__icon--moon {
+  opacity: 0;
+  display: none;
+}
+
+/* Альтернативный вариант: показывать обе иконки, но менять их цвет */
+/* .dark-theme .theme-toggle__icon--sun {
+  opacity: 0.3;
+}
+
+.dark-theme .theme-toggle__icon--moon {
+  opacity: 1;
+}
+
+.light-theme .theme-toggle__icon--moon {
+  opacity: 0.3;
+}
+
+.light-theme .theme-toggle__icon--sun {
+  opacity: 1;
+} */

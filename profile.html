@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет - BestGames</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./CSS/theme.css">
+  <link rel="stylesheet" href="./CSS/style.css">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <style>
+    .profile-page {
+      padding: 2rem 0;
+      min-height: calc(100vh - 200px);
+    }
+    
+    .profile-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    .profile-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+    }
+    
+    .profile-grid {
+      display: grid;
+      gap: 2rem;
+    }
+    
+    .profile-card {
+      background-color: var(--color-surface);
+      border-radius: 8px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-title {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--color-accent);
+    }
+    
+    .user-info {
+      display: grid;
+      gap: 1rem;
+    }
+    
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    .info-label {
+      font-weight: 600;
+      color: var(--color-text-secondary);
+    }
+    
+    .info-value {
+      text-align: right;
+    }
+    
+    .purchases-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .purchases-table th {
+      text-align: left;
+      padding: 0.75rem;
+      background-color: rgba(0, 0, 0, 0.1);
+      border-bottom: 2px solid var(--color-border);
+    }
+    
+    .purchases-table td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+    
+    /* Настройки профиля - стили списка */
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem;
+      border-radius: 6px;
+      transition: background-color 0.3s;
+      border-bottom: 1px solid var(--color-border-light);
+    }
+    
+    .setting-item:hover {
+      background-color: var(--color-surface-variant);
+    }
+    
+    .setting-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      flex: 1;
+    }
+    
+    .setting-title {
+      font-weight: 600;
+      color: var(--color-text);
+    }
+    
+    .setting-description {
+      font-size: 0.85rem;
+      color: var(--color-text-secondary);
+    }
+    
+    .setting-control {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    /* Переключатель темы */
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    
+    input:checked + .slider {
+      background-color: var(--color-accent);
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(30px);
+    }
+    
+    /* Кнопки настроек */
+    .btn-setting {
+      display: inline-block;
+      background-color: var(--color-accent);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      min-width: 120px;
+    }
+    
+    .btn-setting:hover {
+      background-color: color-mix(in srgb, var(--color-accent) 80%, black);
+      transform: translateY(-1px);
+    }
+    
+    .btn-setting--secondary {
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      border: 1px solid var(--color-border);
+    }
+    
+    .btn-setting--secondary:hover {
+      background-color: var(--color-surface-variant);
+    }
+    
+    /* Чекбоксы */
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .checkbox-input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--color-accent);
+    }
+    
+    /* Селект */
+    .select-wrapper {
+      position: relative;
+      min-width: 150px;
+    }
+    
+    .select-setting {
+      width: 100%;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      appearance: none;
+      cursor: pointer;
+    }
+    
+    .select-wrapper::after {
+      content: "▼";
+      position: absolute;
+      right: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-text-secondary);
+      pointer-events: none;
+      font-size: 0.8rem;
+    }
+    
+    /* Адаптивность */
+    @media (max-width: 767px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+      }
+      
+      .setting-control {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      
+      .btn-setting {
+        width: 100%;
+      }
+    }
+    
+    @media (min-width: 768px) and (max-width: 991px) {
+      .profile-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      
+      .profile-card--full {
+        grid-column: 1 / -1;
+      }
+      
+      .user-info {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    @media (min-width: 992px) {
+      .profile-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 1.5rem;
+      }
+      
+      /* Информация о пользователе и Настройки профиля занимают всю верхнюю строку */
+      .profile-card:nth-child(1),
+      .profile-card:nth-child(2) {
+        grid-row: 1;
+      }
+      
+      /* История покупок занимает всю нижнюю строку */
+      .profile-card--full {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+      
+      .user-info {
+        grid-template-columns: 1fr;
+      }
+      
+      .setting-item {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="header__logo">
+        <img src="images/logo.svg" alt="BestGames" width="150" height="40">
+      </a>
+      
+      <nav class="header__nav desktop-nav">
+        <a href="index.html#search" class="nav__link">Поиск</a>
+        <a href="catalog.html" class="nav__link">Каталог игр</a>
+        <a href="index.html" class="nav__link nav__link--button">На главную</a>
+        <a href="admin.html" class="nav__link">Админка</a>
+        <a href="login.html" class="nav__link">Выйти</a>
+
+      </nav>
+      
+      <button class="burger" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="profile-page">
+    <div class="container">
+      <div class="profile-header">
+        <h1 class="profile-title">Личный кабинет</h1>
+        <a href="index.html" class="back-link">← На главную</a>
+      </div>
+      
+      <div class="profile-grid">
+        <!-- Информация о пользователе -->
+        <div class="profile-card">
+          <h2 class="card-title">Информация о пользователе</h2>
+          <div class="user-info">
+            <div class="info-item">
+              <span class="info-label">E-mail:</span>
+              <span class="info-value">ivanov@mail.ru</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Фамилия:</span>
+              <span class="info-value">Иванов</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Имя:</span>
+              <span class="info-value">Иван</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Дата рождения:</span>
+              <span class="info-value">15.05.1995</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Телефон:</span>
+              <span class="info-value">+7 (999) 123-45-67</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Настройки профиля -->
+        <div class="profile-card">
+          <h2 class="card-title">Настройки профиля</h2>
+          <div class="settings-list">
+            <!-- Тема -->
+            <div class="setting-item">
+              <div class="setting-content">
+                <span class="setting-title">Тема оформления</span>
+              </div>
+              <div class="setting-control">
+                <div class="theme-switcher">
+                  <div class="theme-buttons">
+                    <!-- Кнопка темной темы -->
+                    <a class="theme-button theme-button--dark" href="index.html" aria-label="Переключить на темную тему">
+                      <span class="theme-button__icon theme-button__icon--moon">🌙</span>
+                      <span class="theme-button__text">Темная тема</span>
+                    </a>
+                    
+                    <!-- Кнопка светлой темы -->
+                    <a class="theme-button theme-button--light" href="index_light.html" aria-label="Переключить на светлую тему">
+                      <span class="theme-button__icon theme-button__icon--sun">☀️</span>
+                      <span class="theme-button__text">Светлая тема</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Уведомления -->
+            <div class="setting-item">
+              <div class="setting-content">
+                <span class="setting-title">Email уведомления</span>
+                <span class="setting-description">Получать новости и уведомления на email</span>
+              </div>
+              <div class="setting-control">
+                <div class="checkbox-group">
+                  <input type="checkbox" id="emailNotifications" class="checkbox-input" checked>
+                  <label for="emailNotifications">Включено</label>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Язык -->
+            <div class="setting-item">
+              <div class="setting-content">
+                <span class="setting-title">Язык интерфейса</span>
+                <span class="setting-description">Выберите предпочитаемый язык</span>
+              </div>
+              <div class="setting-control">
+                <div class="select-wrapper">
+                  <select class="select-setting" id="languageSelect">
+                    <option value="ru" selected>Русский</option>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Двухфакторная аутентификация -->
+            <div class="setting-item">
+              <div class="setting-content">
+                <span class="setting-title">Двухфакторная аутентификация</span>
+                <span class="setting-description">Дополнительная защита вашего аккаунта</span>
+              </div>
+              <div class="setting-control">
+                <a href="#" class="btn-setting btn-setting--secondary">
+                  Настроить
+                </a>
+              </div>
+            </div>
+            
+            <!-- Смена пароля -->
+            <div class="setting-item">
+              <div class="setting-content">
+                <span class="setting-title">Безопасность аккаунта</span>
+                <span class="setting-description">Измените пароль для защиты аккаунта</span>
+              </div>
+              <div class="setting-control">
+                <a href="#" class="btn-setting">
+                  Сменить пароль
+                </a>
+              </div>
+            </div>
+            
+            <!-- Удаление аккаунта -->
+            <div class="setting-item">
+              <div class="setting-content">
+                <span class="setting-title">Удаление аккаунта</span>
+                <span class="setting-description">Безвозвратно удалить аккаунт и все данные</span>
+              </div>
+              <div class="setting-control">
+                <a href="#" class="btn-setting btn-setting--secondary" style="color: #e74c3c;">
+                  Удалить аккаунт
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- История покупок -->
+        <div class="profile-card profile-card--full">
+          <h2 class="card-title">История покупок</h2>
+          <table class="purchases-table">
+            <thead>
+              <tr>
+                <th>Дата покупки</th>
+                <th>Название</th>
+                <th>Тип</th>
+                <th>Стоимость</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>15.03.2024</td>
+                <td>Cyberpunk 2077</td>
+                <td>Игра</td>
+                <td>2499 ₽</td>
+                <td><span style="color: #2ecc71;">Активна</span></td>
+              </tr>
+              <tr>
+                <td>10.03.2024</td>
+                <td>Комплект карт (CS:GO)</td>
+                <td>Предмет</td>
+                <td>499 ₽</td>
+                <td><span style="color: #2ecc71;">Использован</span></td>
+              </tr>
+              <tr>
+                <td>05.03.2024</td>
+                <td>Elden Ring</td>
+                <td>Игра</td>
+                <td>3499 ₽</td>
+                <td><span style="color: #2ecc71;">Активна</span></td>
+              </tr>
+              <tr>
+                <td>28.02.2024</td>
+                <td>Скин "Дракон" (Dota 2)</td>
+                <td>Предмет</td>
+                <td>799 ₽</td>
+                <td><span style="color: #2ecc71;">В инвентаре</span></td>
+              </tr>
+              <tr>
+                <td>20.02.2024</td>
+                <td>Steam Wallet (500 ₽)</td>
+                <td>Пополнение</td>
+                <td>500 ₽</td>
+                <td><span style="color: #2ecc71;">Завершено</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__content">
+        <div class="footer__contacts">
+          <h3 class="footer__title">Контакты</h3>
+          <p class="footer__contact">
+            <strong>Телефон:</strong> 8-800-999-55-99
+          </p>
+          <p class="footer__contact">
+            <strong>E-mail:</strong> best@games.ru
+          </p>
+        </div>
+        
+        <div class="footer__sections">
+          <div class="footer__section">
+            <h4 class="footer__subtitle">Клиентам</h4>
+            <ul class="footer__list">
+              <li><a href="#">Помощь</a></li>
+              <li><a href="#">Оплата</a></li>
+              <li><a href="#">Доставка</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer__section">
+            <h4 class="footer__subtitle">Партнерам</h4>
+            <ul class="footer__list">
+              <li><a href="#">Сотрудничество</a></li>
+              <li><a href="#">Реклама</a></li>
+              <li><a href="#">Разработчикам</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer__section">
+            <h4 class="footer__subtitle">О нас</h4>
+            <ul class="footer__list">
+              <li><a href="#">Компания</a></li>
+              <li><a href="#">Вакансии</a></li>
+              <li><a href="#">Новости</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="footer__navigation">
+          <h4 class="footer__subtitle">Навигация</h4>
+          <ul class="footer__nav-list">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="register.html">Регистрация</a></li>
+            <li><a href="login.html">Авторизация</a></li>
+            <li><a href="profile.html">Личный кабинет</a></li>
+            <li><a href="index.html#search">Поиск</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer__copyright">
+        <p>&copy; 2025 BestGames. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/burger.js"></script>
+</body>
+</html>
