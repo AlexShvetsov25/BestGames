@@ -322,7 +322,72 @@
         padding: 1rem;
       }
     }
-  </style>
+
+    /* Упрощенные горизонтальные стили для переключения темы */
+    .theme-switcher {
+      width: 100%;
+    }
+
+    .theme-links {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .theme-link {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      text-align: center;
+      font-size: 0.9rem;
+      min-height: 44px;
+    }
+
+    .theme-link--dark {
+      background-color: #1d2a3a;
+      color: white;
+      border-color: #007bff;
+    }
+
+    .theme-link--light {
+      background-color: #f5f5f7;
+      color: #333;
+      border-color: #ddd;
+    }
+
+    .theme-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .theme-link__icon {
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .theme-link__text {
+      white-space: nowrap;
+    }
+
+    /* Адаптивность для темы */
+    @media (max-width: 768px) {
+      .theme-links {
+        flex-direction: column;
+      }
+      
+      .theme-link {
+        padding: 12px 15px;
+      }
+    }
+</style>
 </head>
 <body>
   <!-- Header -->
@@ -395,17 +460,15 @@
               </div>
               <div class="setting-control">
                 <div class="theme-switcher">
-                  <div class="theme-buttons">
-                    <!-- Кнопка темной темы -->
-                    <a class="theme-button theme-button--dark" href="index.html" aria-label="Переключить на темную тему">
-                      <span class="theme-button__icon theme-button__icon--moon">🌙</span>
-                      <span class="theme-button__text">Темная тема</span>
+                  <div class="theme-links">
+                    <a class="theme-link theme-link--dark" href="index.html" aria-label="Темная тема на главной">
+                      <span class="theme-link__icon">🌙</span>
+                      <span class="theme-link__text">Темная</span>
                     </a>
                     
-                    <!-- Кнопка светлой темы -->
-                    <a class="theme-button theme-button--light" href="index_light.html" aria-label="Переключить на светлую тему">
-                      <span class="theme-button__icon theme-button__icon--sun">☀️</span>
-                      <span class="theme-button__text">Светлая тема</span>
+                    <a class="theme-link theme-link--light" href="index_light.html" aria-label="Светлая тема на главной">
+                      <span class="theme-link__icon">☀️</span>
+                      <span class="theme-link__text">Светлая</span>
                     </a>
                   </div>
                 </div>
