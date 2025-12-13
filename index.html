@@ -111,10 +111,23 @@
     <section id="search" class="quick-search">
       <div class="container">
         <h2 class="section-title">Быстрый поиск по жанрам</h2>
-        <form class="search-form">
-          <input type="text" class="search-input" placeholder="Введите жанр игры...">
-          <button type="submit" class="btn btn--primary">Найти</button>
-        </form>
+        <div class="search-container">
+          <form class="search-form" id="genre-search-form">
+            <div class="search-wrapper">
+              <div class="search-input-container">
+                <input 
+                  type="text" 
+                  class="search-input" 
+                  id="genre-search"
+                  placeholder="Начните вводить жанр..."
+                  autocomplete="off"
+                >
+                <div class="autocomplete-list" id="autocomplete-list"></div>
+              </div>
+              <button type="submit" class="btn btn--primary">Найти</button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -422,6 +435,7 @@
   </footer>
 
   <!-- ПОДКЛЮЧЕНИЕ СКРИПТОВ -->
+   <script src="js/search.js"></script>
   <script src="js/main.js"></script>
   <script src="js/slider.js"></script>
   <script src="js/burger.js"></script>
