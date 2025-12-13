@@ -1,8 +1,6 @@
-// main.js
 document.addEventListener('DOMContentLoaded', function() {
   console.log('BestGames loaded');
   
-  // Плавный скролл для якорных ссылок
   const anchorLinks = document.querySelectorAll('a[href^="#"]');
   
   anchorLinks.forEach(link => {

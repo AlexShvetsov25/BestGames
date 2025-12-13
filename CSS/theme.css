@@ -1,6 +1,4 @@
-/* css/theme.css */
 :root {
-  /* Эти стили будут использоваться по умолчанию */
   --color-bg: #171a21;
   --color-surface: #1d2a3a;
   --color-text: #ffffff;
@@ -30,7 +28,6 @@
   --color-rating: #ffc107;
 }
 
-/* Кнопка переключения темы - ОБЫЧНАЯ КНОПКА */
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -62,14 +59,12 @@
   transform: translateY(0);
 }
 
-/* Иконки внутри кнопки */
 .theme-toggle__icon {
   font-size: 1.1rem;
   line-height: 1;
   transition: opacity 0.3s ease;
 }
 
-/* В темной теме показываем только луну */
 .dark-theme .theme-toggle__icon--moon {
   opacity: 1;
 }
@@ -79,7 +74,6 @@
   display: none;
 }
 
-/* В светлой теме показываем только солнце */
 .light-theme .theme-toggle__icon--sun {
   opacity: 1;
 }
@@ -88,20 +82,3 @@
   opacity: 0;
   display: none;
 }
-
-/* Альтернативный вариант: показывать обе иконки, но менять их цвет */
-/* .dark-theme .theme-toggle__icon--sun {
-  opacity: 0.3;
-}
-
-.dark-theme .theme-toggle__icon--moon {
-  opacity: 1;
-}
-
-.light-theme .theme-toggle__icon--moon {
-  opacity: 0.3;
-}
-
-.light-theme .theme-toggle__icon--sun {
-  opacity: 1;
-} */

@@ -1,6 +1,5 @@
-/* CSS/forms.css - Стили для форм авторизации и регистрации */
+/* CSS/forms.css - Использую файл как для авторизации так и для регистрации */
 
-/* Общие стили для страниц с формами */
 .login-page,
 .register-page {
     min-height: calc(100vh - 200px);
@@ -10,7 +9,6 @@
     padding: 2rem 0;
 }
 
-/* Центрирование контейнера на страницах форм */
 .login-page > .container,
 .register-page > .container {
     display: flex;
@@ -18,7 +16,6 @@
     padding: 0;
 }
 
-/* Общие стили для форм */
 .login-form,
 .register-form {
     background-color: var(--color-surface);
@@ -30,12 +27,10 @@
     margin: 0 auto;
 }
 
-/* Более узкая форма для логина */
 .login-form {
     max-width: 400px;
 }
 
-/* Заголовок формы */
 .form-title {
     font-family: 'Montserrat', sans-serif;
     font-size: 1.8rem;
@@ -43,19 +38,16 @@
     text-align: center;
 }
 
-/* Группы полей */
 .form-group {
     margin-bottom: 1.5rem;
 }
 
-/* Метки полей */
 .form-label {
     display: block;
     margin-bottom: 0.5rem;
     font-weight: 500;
 }
 
-/* Поля ввода */
 .form-input {
     width: 100%;
     padding: 0.75rem;
@@ -74,13 +66,11 @@
     box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
 
-/* Сетка для регистрационной формы */
 .form-grid {
     display: grid;
     gap: 1rem;
 }
 
-/* Кнопки отправки */
 .btn-submit {
     width: 100%;
     padding: 0.75rem;
@@ -100,7 +90,6 @@
     transform: translateY(-2px);
 }
 
-/* Ссылки в формах */
 .form-link {
     color: var(--color-accent);
     text-align: center;
@@ -115,7 +104,6 @@
     text-decoration: underline;
 }
 
-/* Ссылка "назад" */
 .back-link {
     display: inline-block;
     margin-top: 1rem;
@@ -128,7 +116,6 @@
     color: var(--color-accent);
 }
 
-/* Чекбокс для согласия */
 .checkbox-group {
     display: flex;
     align-items: flex-start;
@@ -156,7 +143,6 @@
     text-decoration: underline;
 }
 
-/* Адаптивность для форм */
 @media (min-width: 768px) {
     .form-grid {
         grid-template-columns: 1fr 1fr;

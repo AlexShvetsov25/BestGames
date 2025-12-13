@@ -1,4 +1,3 @@
-// search-simple.js
 document.addEventListener('DOMContentLoaded', function() {
   const searchInput = document.getElementById('genre-search');
   const autocompleteList = document.getElementById('autocomplete-list');
@@ -38,7 +37,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
   
-  // Закрытие при клике вне
   document.addEventListener('click', (e) => {
     if (!searchInput.contains(e.target) && !autocompleteList.contains(e.target)) {
       autocompleteList.classList.remove('active');

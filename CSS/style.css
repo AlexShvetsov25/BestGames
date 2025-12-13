@@ -1,7 +1,5 @@
-/* styles.css */
 @import url('reset.css');
 
-/* ===== БАЗОВЫЕ СТИЛИ ===== */
 body {
   font-family: 'Inter', sans-serif;
   background-color: var(--color-bg);
@@ -18,7 +16,6 @@ body {
   padding: 0 20px;
 }
 
-/* ===== ТИПОГРАФИЯ ===== */
 h1, h2, h3, h4 {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
@@ -36,7 +33,7 @@ h4 { font-size: 1.25rem; }
   color: var(--color-text);
 }
 
-/* ===== КНОПКИ ===== */
+/* ============================================================ КНОПКИ ================================================ */
 .btn {
   display: inline-block;
   padding: 0.75rem 1.5rem;
@@ -59,61 +56,7 @@ h4 { font-size: 1.25rem; }
   transform: translateY(-2px);
 }
 
-
-
-/* Бургер-меню (мобильная версия) */
-.burger {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 30px;
-  height: 24px;
-  padding: 0;
-  background: transparent;
-}
-
-.burger span {
-  display: block;
-  width: 100%;
-  height: 3px;
-  background-color: var(--color-text);
-  transition: 0.3s;
-}
-
-/* Десктопное меню (скрыто на мобильных) */
-.desktop-nav {
-  display: none;
-}
-
-.nav__link {
-  padding: 0.5rem 1rem;
-  transition: color 0.3s;
-  position: relative;
-}
-
-.nav__link:hover {
-  color: var(--color-accent);
-}
-
-.nav__link--button {
-  background-color: var(--color-accent);
-  color: white !important;
-  border-radius: 4px;
-  padding: 0.5rem 1.5rem;
-}
-
-.nav__link--button:hover {
-  opacity: 0.9;
-}
-
-.nav__user {
-  color: var(--color-text-secondary);
-  font-size: 0.9rem;
-}
-
-/* ===== ГЛАВНАЯ СТРАНИЦА ===== */
-
-/* Слайдер - обновленные стили */
+/* ============================================= ГЛАВНАЯ СТРАНИЦА ==================================================== */
 .hero-slider {
   padding: 3rem 0;
   position: relative;
@@ -124,12 +67,12 @@ h4 { font-size: 1.25rem; }
   overflow: hidden;
   border-radius: 8px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-  margin-bottom: 2rem; /* Добавляем отступ снизу */
+  margin-bottom: 2rem;
 }
 
 .slider__track {
   display: flex;
-  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Более плавная анимация */
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .slide {
@@ -166,15 +109,15 @@ h4 { font-size: 1.25rem; }
   margin-bottom: 1rem;
 }
 
-/* ИНДИКАТОРЫ - ИСПРАВЛЕННАЯ ВЕРСИЯ */
+
 .slider__indicators {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 1.5rem; /* Увеличили отступ сверху */
-  margin-bottom: 0.5rem; /* Добавили отступ снизу */
-  padding: 0.75rem 0; /* Вертикальные отступы */
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0.75rem 0;
   position: relative;
   z-index: 10;
 }
@@ -190,33 +133,29 @@ h4 { font-size: 1.25rem; }
   position: relative;
 }
 
-/* Цвета для темной темы */
 .dark-theme .indicator {
-  background-color: rgba(255, 255, 255, 0.4); /* Полупрозрачный белый для темной темы */
+  background-color: rgba(255, 255, 255, 0.4);
 }
 
 .dark-theme .indicator:hover {
   background-color: rgba(255, 255, 255, 0.8);
 }
 
-/* Цвета для светлой темы */
 .light-theme .indicator {
-  background-color: rgba(0, 0, 0, 0.2); /* Полупрозрачный черный для светлой темы */
+  background-color: rgba(0, 0, 0, 0.2);
 }
 
 .light-theme .indicator:hover {
   background-color: rgba(0, 0, 0, 0.4);
 }
 
-/* Активный индикатор (общий для обеих тем) */
 .indicator.active {
-  background-color: var(--color-accent); /* Используем основной цвет акцента */
+  background-color: var(--color-accent);
   transform: scale(1.3);
   border-color: var(--color-accent);
   box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
 }
 
-/* Увеличиваем область клика для лучшего UX */
 .indicator::before {
   content: '';
   position: absolute;
@@ -227,9 +166,6 @@ h4 { font-size: 1.25rem; }
   border-radius: 50%;
 }
 
-
-
-/* Преимущества */
 .advantages {
   padding: 3rem 0;
 }
@@ -268,7 +204,7 @@ h4 { font-size: 1.25rem; }
   font-size: 0.9rem;
 }
 
-/* Популярные игры */
+/* ================================================ Популярные игры ====================================================*/
 .popular-games {
   padding: 3rem 0;
 }
@@ -326,23 +262,24 @@ h4 { font-size: 1.25rem; }
   color: var(--color-accent);
 }
 
-/* ===== ПАРТНЕРЫ (исправленная версия) ===== */
+/* ======================================================= ПАРТНЕРЫ ================================================== */
 .partners {
   padding: 3rem 0;
   background-color: var(--color-surface);
 }
 
 .partners__grid {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 2rem;
   max-width: 1200px;
   margin: 0 auto;
-  /* ДОБАВЬТЕ ЭТИ СТРОКИ: */
-  justify-content: center;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
 .partner-card {
+  flex: 0 1 350px;
+  max-width: 350px;
   background-color: var(--color-bg);
   border-radius: 12px;
   padding: 2rem;
@@ -353,12 +290,9 @@ h4 { font-size: 1.25rem; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  border: 1px solid transparent;
-  height: 100%;
-  min-height: 250px;
-  /* ДОБАВЬТЕ ЭТУ СТРОКУ для выравнивания содержимого по центру */
   justify-content: space-between;
+  border: 1px solid transparent;
+  min-height: 250px;
 }
 
 .partner-card:hover {
@@ -407,35 +341,6 @@ h4 { font-size: 1.25rem; }
   margin-top: 1rem;
 }
 
-/* Альтернатива с flexbox */
-.partners__grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center; /* Вот что центрирует карточки! */
-  gap: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.partner-card {
-  flex: 0 1 350px; /* Фиксированная минимальная ширина */
-  max-width: 350px;
-  background-color: var(--color-bg);
-  border-radius: 12px;
-  padding: 2rem;
-  text-decoration: none;
-  color: var(--color-text);
-  text-align: center;
-  transition: all 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  border: 1px solid transparent;
-  min-height: 250px;
-}
-
-/* Адаптивность для flexbox */
 @media (max-width: 767px) {
   .partner-card {
     flex: 0 1 100%;
@@ -455,8 +360,7 @@ h4 { font-size: 1.25rem; }
   }
 }
 
-
-/* ===== FOOTER ===================================================================================================== */
+/* ============================================================ FOOTER ================================================ */
 .footer {
   background-color: var(--color-surface);
   padding: 3rem 0 1.5rem;
@@ -528,32 +432,25 @@ h4 { font-size: 1.25rem; }
   font-size: 0.9rem;
 }
 
-/* ===== АДАПТИВНОСТЬ ===== */
-
-/* 1. Mobile (360px) → Tablet (768px): 4+ изменений */
-
-/* Изменение 1: Увеличение паддингов контейнера */
+/* ============================================================ АДАПТИВНОСТЬ ========================================== */
 @media (min-width: 768px) {
   .container {
     padding: 0 30px;
   }
-}
-
-/* Изменение 2: Сетка преимуществ - 2 колонки */
-@media (min-width: 768px) {
+  
   .advantages__grid {
     grid-template-columns: repeat(2, 1fr);
   }
-}
-
-/* Изменение 3: Сетка игр - 2 колонки */
-@media (min-width: 768px) {
+  
   .games-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  
+  .slide__image img {
+    height: 400px;
+  }
 }
 
-/* Изменение 4: Футер - вертикальное расположение на мобильных */
 @media (max-width: 767px) {
   .footer__content {
     flex-direction: column;
@@ -565,43 +462,27 @@ h4 { font-size: 1.25rem; }
   }
 }
 
-/* Изменение 5: Увеличение высоты слайдера */
-@media (min-width: 768px) {
-  .slide__image img {
-    height: 400px;
-  }
-}
-
-/* 2. Tablet (768px) → Desktop (1920px): 4+ изменений */
-
-/* Изменение 1: Показываем десктопное меню, скрываем бургер */
-@media (min-width: 1200px) {
-  .burger {
-    display: none;
-  }
-  
-  .desktop-nav {
-    display: flex;
-    gap: 2rem;
-    align-items: center;
-  }
-}
-
-/* Изменение 2: Сетка преимуществ - 4 колонки */
 @media (min-width: 1200px) {
   .advantages__grid {
     grid-template-columns: repeat(4, 1fr);
   }
-}
-
-/* Изменение 3: Сетка игр - 3 колонки */
-@media (min-width: 1200px) {
+  
   .games-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+  
+  .game-card__content {
+    padding: 1.5rem;
+  }
+  
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2rem; }
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 3rem;
+  }
 }
 
-/* Изменение 4: Футер - все в одну строку на десктопе */
 @media (min-width: 992px) {
   .footer__content {
     display: flex;
@@ -624,51 +505,7 @@ h4 { font-size: 1.25rem; }
   }
 }
 
-/* Изменение 5: Увеличение размера шрифтов */
-@media (min-width: 1200px) {
-  h1 { font-size: 2.5rem; }
-  h2 { font-size: 2rem; }
-  .section-title {
-    font-size: 2rem;
-    margin-bottom: 3rem;
-  }
-}
-
-/* Изменение 6: Увеличение логотипа */
-@media (min-width: 1200px) {
-  .header__logo img {
-    width: 200px;
-  }
-}
-
-/* Изменение 7: Карточки игр - больше отступы */
-@media (min-width: 1200px) {
-  .game-card__content {
-    padding: 1.5rem;
-  }
-}
-
-/* Изменение 8: Партнеры - горизонтальное расположение */
-@media (min-width: 1200px) {
-  .partners__list {
-    flex-wrap: nowrap;
-    gap: 4rem;
-  }
-  
-  .partner-logo {
-    height: 80px;
-  }
-}
-
-/* ==== END FOOTER ================================================================================================== */
-
-
-
-
-
-
-
-/* ===== УТИЛИТЫ ===== */
+/* ========================================================= УТИЛИТЫ ================================================== */
 .no-scroll {
   overflow: hidden;
 }
@@ -685,57 +522,19 @@ h4 { font-size: 1.25rem; }
   color: var(--color-accent);
 }
 
-/* ===== ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ ФОРМ ===== */
-.form-group {
-  margin-bottom: 1.5rem;
-}
-
-.form-label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
-}
-
-.form-input,
-.form-textarea,
-.form-select {
-  width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: 'Inter', sans-serif;
-}
-
-.form-input:focus,
-.form-textarea:focus,
-.form-select:focus {
-  outline: none;
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
-}
-
-.form-textarea {
-  min-height: 120px;
-  resize: vertical;
-}
-
-/* ===== АДАПТИВНОСТЬ ДЛЯ ТАБЛИЦ ===== */
 @media (max-width: 767px) {
-  .purchases-table {
+  .responsive-table {
     display: block;
     overflow-x: auto;
   }
   
-  .purchases-table th,
-  .purchases-table td {
+  .responsive-table th,
+  .responsive-table td {
     white-space: nowrap;
     min-width: 100px;
   }
 }
 
-/* ===== АНИМАЦИИ ===== */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
@@ -747,16 +546,7 @@ h4 { font-size: 1.25rem; }
   animation: fadeIn 0.6s ease-out;
 }
 
-
-
-
-
-
-
-
-
-
-/* ===== HEADER  ==================================================================================================== */
+/* ========================================================== HEADER ================================================= */
 .header {
   background-color: var(--color-surface);
   padding: 0.5rem 0;
@@ -771,10 +561,10 @@ h4 { font-size: 1.25rem; }
   align-items: center;
   justify-content: space-between;
   gap: 0.4rem;
-  padding: 0 12px;
+  padding: 0 20px;
 }
 
-/* Логотип - компактный с закруглением */
+/* ========================================================== Логотип ==================================================*/
 .header__logo {
   flex-shrink: 0;
   margin-right: 0.7rem;
@@ -792,50 +582,40 @@ h4 { font-size: 1.25rem; }
   border-radius: 20px;
 }
 
-/* Навигационные ссылки */
+/* ==================================================== Десктопная навигация ==========================================*/
 .desktop-nav {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
+  display: none;
 }
 
 .nav__link {
-  padding: 0.25rem 0.5rem;
+  padding: 0.5rem 1rem;
   color: var(--color-text);
   text-decoration: none;
   transition: color 0.3s;
   position: relative;
-  font-size: 0.9rem;
 }
 
 .nav__link:hover {
   color: var(--color-accent);
 }
 
-.nav__link.nav__link--button {
+.nav__link--button {
   background-color: var(--color-accent);
-  color: white;
+  color: white !important;
   border-radius: 4px;
-  padding: 0.25rem 1rem;
+  padding: 0.5rem 1.5rem;
 }
 
-.nav__link.nav__link--button:hover {
-  background-color: #0056b3;
-  transform: translateY(-1px);
-  box-shadow: 0 2.5px 5px rgba(0, 123, 255, 0.2);
+.nav__link--button:hover {
+  opacity: 0.9;
 }
 
 .nav__user {
   color: var(--color-text-secondary);
-  font-size: 0.8rem;
-  white-space: nowrap;
-  margin: 0 0.25rem;
+  font-size: 0.9rem;
 }
 
-/* Кнопка темы - компактная */
-/* В разделе HEADER стилей в style.css */
-
-/* Кнопка темы - обычная кнопка */
+/* ==================================================== Кнопка темы ================================================== */
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -864,32 +644,16 @@ h4 { font-size: 1.25rem; }
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-/* Иконки в кнопке темы */
 .theme-toggle__icon {
   font-size: 1rem;
   line-height: 1;
 }
 
-/* Адаптивность для кнопки темы */
-@media (max-width: 768px) {
-  .theme-toggle {
-    padding: 5px 10px;
-    font-size: 0.8rem;
-    margin-left: 5px;
-  }
-  
-  .theme-toggle__icon {
-    font-size: 0.9rem;
-  }
-}
-
 .theme-toggle__icon--moon {
-  left: 4px;
   color: #f1c40f;
 }
 
 .theme-toggle__icon--sun {
-  right: 4px;
   color: #f39c12;
 }
 
@@ -903,7 +667,7 @@ h4 { font-size: 1.25rem; }
   display: block;
 }
 
-/* Бургер-меню */
+/* ============================================= Бургер-меню ==========================================================*/
 .burger {
   display: none;
   flex-direction: column;
@@ -922,164 +686,14 @@ h4 { font-size: 1.25rem; }
   width: 100%;
   height: 2px;
   background-color: var(--color-text);
-  transition: 0.3s;
+  transition: all 0.3s ease;
 }
 
-/* Мобильное меню */
-.mobile-menu {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--color-surface);
-  z-index: 1001;
-  padding: 1rem;
-}
-
-.mobile-menu.mobile-menu--active {
-  display: block;
-}
-
-.mobile-menu__header {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 2rem;
-}
-
-.mobile-menu__close {
-  font-size: 2rem;
-  background: none;
-  border: none;
-  color: var(--color-text);
-  cursor: pointer;
-}
-
-.mobile-menu__nav {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.mobile-menu__link {
-  color: var(--color-text);
-  text-decoration: none;
-  font-size: 1.1rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.mobile-menu__theme {
-  padding: 1rem 0;
-  border-top: 1px solid var(--color-border);
-  margin-top: 1rem;
-}
-
-.theme-toggle--mobile {
-  width: 100%;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding: 0 1rem;
-}
-
-.theme-toggle--mobile .theme-toggle__icon {
-  position: static;
-  transform: none;
-}
-
-/* ===== АДАПТИВНОСТЬ HEADER ===== */
-
-/* Mobile (до 768px): Скрываем десктопное меню, показываем бургер */
-@media (max-width: 768px) {
-  .header .desktop-nav {
-    display: none;
-  }
-  
-  .header .burger {
-    display: flex;
-  }
-  
-  .header__logo {
-    margin-right: auto;
-  }
-  
-  .header__logo img {
-    width: 60px;
-  }
-}
-
-/* Tablet (769px и выше): Показываем десктопное меню */
-@media (min-width: 769px) {
-  .mobile-menu {
-    display: none;
-  }
-  
-  .header .burger {
-    display: none;
-  }
-  
-  .header .desktop-nav {
-    display: flex;
-    gap: 0.5rem;
-  }
-  
-  .header .desktop-nav a {
-    padding: 0.25rem 0.5rem;
-    font-size: 0.85rem;
-  }
-  
-  .header .desktop-nav a.nav__link--button {
-    padding: 0.25rem 0.8rem;
-  }
-}
-
-/* Desktop (1024px и выше): Увеличиваем паддинги */
-@media (min-width: 1024px) {
-  .header .desktop-nav {
-    gap: 1rem;
-  }
-  
-  .header .desktop-nav a {
-    padding: 0.3rem 0.8rem;
-    font-size: 0.9rem;
-  }
-  
-  .header .desktop-nav a.nav__link--button {
-    padding: 0.3rem 1.2rem;
-  }
-}
-
-/* Large Desktop (1200px и выше): Полная версия */
-@media (min-width: 1200px) {
-  .header__logo img {
-    width: 80px;
-  }
-  
-  .header .desktop-nav {
-    gap: 1.5rem;
-  }
-  
-  .header .desktop-nav a {
-    padding: 0.3rem 1rem;
-    font-size: 0.95rem;
-  }
-  
-  .header .desktop-nav a.nav__link--button {
-    padding: 0.3rem 1.5rem;
-  }
-}
-
-/* бургер =================================================================== */
-/* Мобильное меню (скрыто по умолчанию) */
 .mobile-nav {
   display: none;
   flex-direction: column;
   position: fixed;
-  top: 60px; /* Высота header */
+  top: 60px;
   left: 0;
   right: 0;
   background-color: var(--color-surface);
@@ -1105,36 +719,6 @@ h4 { font-size: 1.25rem; }
   border: none;
 }
 
-/* Показываем бургер только на мобильных */
-@media (max-width: 768px) {
-  .burger {
-    display: flex;
-  }
-  
-  .desktop-nav {
-    display: none;
-  }
-  
-  .mobile-nav--active {
-    display: flex;
-  }
-}
-
-/* Десктоп: скрываем бургер и мобильное меню */
-@media (min-width: 769px) {
-  .burger {
-    display: none;
-  }
-  
-  .mobile-nav {
-    display: none !important;
-  }
-  
-  .desktop-nav {
-    display: flex;
-  }
-}
-
 /* Анимация бургера */
 .burger.burger--active span:nth-child(1) {
   transform: rotate(45deg) translate(5px, 5px);
@@ -1148,90 +732,68 @@ h4 { font-size: 1.25rem; }
   transform: rotate(-45deg) translate(7px, -6px);
 }
 
-/* Анимация линий бургера */
-.burger span {
-  transition: all 0.3s ease;
-}
-
-
-
-/* ==== END HEADER ================================================================================================== */
-
-/* ===== МИНИМАЛИСТИЧНЫЕ СТИЛИ ДЛЯ КНОПОК ТЕМ ======================================================================= */
-
-.theme-buttons {
-  display: flex;
-  gap: 1rem;
-}
-
-.theme-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  border: 2px solid;
-}
-
-/* Темная тема - синяя */
-.theme-button--dark {
-  background-color: #007bff;
-  color: white;
-  border-color: #007bff;
-}
-
-.theme-button--dark:hover {
-  background-color: #0056b3;
-}
-
-/* Светлая тема - белая */
-.theme-button--light {
-  background-color: white;
-  color: #333;
-  border-color: #ccc;
-}
-
-.theme-button--light:hover {
-  background-color: #f5f5f5;
-}
-
-/* Активная кнопка */
-.theme-button--current {
-  border-width: 3px;
-  font-weight: 600;
-}
-
-.theme-button--dark.theme-button--current {
-  border-color: #0056b3;
-  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
-}
-
-.theme-button--light.theme-button--current {
-  border-color: #0056b3;
-  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
-}
-
-/* Адаптивность */
+/* ============================================== АДАПТИВНОСТЬ HEADER ================================================= */
 @media (max-width: 768px) {
-  .theme-buttons {
-    flex-direction: column;
-    gap: 0.5rem;
+  .burger {
+    display: flex;
   }
   
-  .theme-button {
-    justify-content: center;
+  .header__logo img {
+    width: 60px;
+  }
+  
+  .header .container {
+    padding: 0 12px;
   }
 }
 
-/* Добавьте в style.css */
+@media (min-width: 769px) {
+  .desktop-nav {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  
+  .mobile-nav {
+    display: none !important;
+  }
+}
 
-/* ================== Стили для поиска по жанрам ===================================================================== */
-/* Добавьте в style.css */
+@media (min-width: 1024px) {
+  .desktop-nav {
+    gap: 1rem;
+  }
+  
+  .header .desktop-nav a {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.9rem;
+  }
+  
+  .header .desktop-nav a.nav__link--button {
+    padding: 0.3rem 1.2rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .header__logo img {
+    width: 80px;
+  }
+  
+  .desktop-nav {
+    gap: 1.5rem;
+  }
+  
+  .header .desktop-nav a {
+    padding: 0.3rem 1rem;
+    font-size: 0.95rem;
+  }
+  
+  .header .desktop-nav a.nav__link--button {
+    padding: 0.3rem 1.5rem;
+  }
+}
+
+/* ================================================ ПОИСК ПО ЖАНРАМ =================================================== */
 .search-wrapper {
   display: flex;
   gap: 1rem;
@@ -1256,20 +818,6 @@ h4 { font-size: 1.25rem; }
   outline: none;
   border-color: var(--color-accent);
 }
-
-/* Адаптивность */
-@media (max-width: 768px) {
-  .search-wrapper {
-    flex-direction: column;
-  }
-  
-  .search-select,
-  .btn.btn--primary {
-    width: 100%;
-  }
-}
-
-/* Добавьте в style.css в раздел поиска */
 
 .search-container {
   max-width: 600px;
@@ -1298,7 +846,6 @@ h4 { font-size: 1.25rem; }
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
 
-/* Список автодополнения */
 .autocomplete-list {
   position: absolute;
   top: 100%;
@@ -1344,4 +891,15 @@ h4 { font-size: 1.25rem; }
   font-size: 0.85rem;
   color: var(--color-text-secondary);
   margin-top: 3px;
+}
+
+@media (max-width: 768px) {
+  .search-wrapper {
+    flex-direction: column;
+  }
+  
+  .search-select,
+  .btn.btn--primary {
+    width: 100%;
+  }
 }
