@@ -15,33 +15,47 @@
 <body>
   <!-- Header -->
   <header class="header">
-    <div class="container">
-      <a href="index.html" class="header__logo">
-        <img src="images/logo.svg" alt="BestGames">
+  <div class="container">
+    <a href="index.html" class="header__logo">
+      <img src="images/logo.svg" alt="BestGames">
+    </a>
+    
+    <!-- Десктопное меню -->
+    <nav class="header__nav desktop-nav">
+      <a href="#search" class="nav__link">Поиск</a>
+      <a href="catalog.html" class="nav__link">Каталог игр</a>
+      <a href="login.html" class="nav__link nav__link--button">Войти</a>
+      <a href="profile.html" class="nav__link">Личный кабинет</a>
+      
+      <a class="theme-toggle" href="index_light.html" aria-label="Переключить на светлую тему">
+        <span class="theme-toggle__icon theme-toggle__icon--moon">🌙</span>
+        <span class="theme-toggle__icon theme-toggle__icon--sun">☀️</span>
+        <span class="theme-toggle__text">Светлая</span>
       </a>
+    </nav>
+    
+    <!-- Бургер для мобильных -->
+    <button class="burger" aria-label="Открыть меню">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <!-- Мобильное меню -->
+    <nav class="header__nav mobile-nav">
+      <a href="#search" class="nav__link">Поиск</a>
+      <a href="catalog.html" class="nav__link">Каталог игр</a>
+      <a href="login.html" class="nav__link nav__link--button">Войти</a>
+      <a href="profile.html" class="nav__link">Личный кабинет</a>
       
-      <!-- Десктопное меню -->
-      <nav class="header__nav desktop-nav">
-        <a href="#search" class="nav__link">Поиск</a>
-        <a href="catalog.html" class="nav__link">Каталог игр</a>
-        <a href="login.html" class="nav__link nav__link--button">Войти</a>
-        <a href="profile.html" class="nav__link">Личный кабинет</a>
-        
-        <a class="theme-toggle" href="index_light.html" aria-label="Переключить на светлую тему">
-          <span class="theme-toggle__icon theme-toggle__icon--moon">🌙</span>
-          <span class="theme-toggle__icon theme-toggle__icon--sun">☀️</span>
-          <span class="theme-toggle__text">Светлая</span>
-        </a>
-      </nav>
-      
-      <!-- Бургер для мобильных -->
-      <button class="burger" aria-label="Открыть меню">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </header>
+      <a class="theme-toggle" href="index_light.html" aria-label="Переключить на светлую тему">
+        <span class="theme-toggle__icon theme-toggle__icon--moon">🌙</span>
+        <span class="theme-toggle__icon theme-toggle__icon--sun">☀️</span>
+        <span class="theme-toggle__text">Светлая</span>
+      </a>
+    </nav>
+  </div>
+</header>
 
   <main>
     <!-- Секция 1: Слайдер -->

@@ -1080,9 +1080,91 @@ h4 { font-size: 1.25rem; }
   }
 }
 
+/* бургер =================================================================== */
+/* Мобильное меню (скрыто по умолчанию) */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  top: 60px; /* Высота header */
+  left: 0;
+  right: 0;
+  background-color: var(--color-surface);
+  padding: 1rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  z-index: 999;
+  border-top: 1px solid var(--color-border);
+}
+
+.mobile-nav--active {
+  display: flex;
+}
+
+.mobile-nav .nav__link {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+  width: 100%;
+  text-align: center;
+}
+
+.mobile-nav .nav__link--button {
+  margin-top: 0.5rem;
+  border: none;
+}
+
+/* Показываем бургер только на мобильных */
+@media (max-width: 768px) {
+  .burger {
+    display: flex;
+  }
+  
+  .desktop-nav {
+    display: none;
+  }
+  
+  .mobile-nav--active {
+    display: flex;
+  }
+}
+
+/* Десктоп: скрываем бургер и мобильное меню */
+@media (min-width: 769px) {
+  .burger {
+    display: none;
+  }
+  
+  .mobile-nav {
+    display: none !important;
+  }
+  
+  .desktop-nav {
+    display: flex;
+  }
+}
+
+/* Анимация бургера */
+.burger.burger--active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger.burger--active span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.burger--active span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* Анимация линий бургера */
+.burger span {
+  transition: all 0.3s ease;
+}
+
+
+
 /* ==== END HEADER ================================================================================================== */
 
-/* ===== МИНИМАЛИСТИЧНЫЕ СТИЛИ ДЛЯ КНОПОК ТЕМ ===== */
+/* ===== МИНИМАЛИСТИЧНЫЕ СТИЛИ ДЛЯ КНОПОК ТЕМ ======================================================================= */
 
 .theme-buttons {
   display: flex;
